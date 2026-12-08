@@ -109,7 +109,7 @@ jobs:
       - name: Check the collinear XC spin contract without Torch
         run: |
           make -C bin/Build_fast -f Makefile \
-            -f ../../tests/unittests/xc_spin/driver.mk xc-spin-closed-test xc-spin-open-test
+            -f ../../tests/unittests/xc_spin/driver.mk xc-spin-closed-test xc-spin-open-test xc-spin-device-test
           make -C bin/Build_fast_parallel -f Makefile \
             -f ../../tests/unittests/xc_spin/driver.mk xc-spin-closed-test xc-spin-open-test
       - name: Check one-center primitive quadrature and derivatives
