@@ -88,6 +88,11 @@ The example tolerances are not universal force/stress accuracy guarantees.
 Neither mode certifies the global electronic minimum or grid convergence.
 `APPLY=F` measures the conventional-XC Hamiltonian; `APPLY=T` measures Skala.
 
+The shared SCAN/Skala relaxation test requests deterministic Torch evaluation
+with one host thread. It preserves device visibility and any explicit cuBLAS
+workspace configuration and records those settings alongside the restart.
+These settings do not change production runs.
+
 For force or stress checks, additionally pass `--multiplier-tolerance 1e-6`.
 This requires the current multiplier diagnostics and checks the weighted
 equation-of-motion matrix against the projected Hamiltonian over the same

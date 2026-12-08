@@ -673,6 +673,9 @@ the actual XC backend. It defaults to native SCAN. On a Skala-enabled build,
 set `XC_FUNCTIONAL=SKALA XC_MODEL=/path/to/skala-1.1-rev1.fun` to run the
 same checks with the neural model. These are backend consistency tests,
 not self-consistent physical reference calculations.
+`XC_DEVICE=CPU` remains the default. Set `XC_DEVICE=CUDA` with a compatible
+CUDA model export to exercise the identical closed/open-shell checks on the
+GPU. Native SCAN rejects a CUDA model-device selection.
 The published Skala export uses mixed precision, so its finite differences
 use steps above its Float32 rounding floor. CI also checks the separately
 validated Float64 diagnostic export with smaller steps and a tighter bound.

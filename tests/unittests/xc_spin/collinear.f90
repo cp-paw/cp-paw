@@ -14,11 +14,12 @@ program xc_spin_collinear
   character(16) :: functional
   character(16) :: precision
   character(16) :: spin_case
+  character(16) :: device
   character(40) :: label
   character(2048) :: model
 
-  if(command_argument_count()<1.or.command_argument_count()>4) then
-    write(*,'(A)') 'Usage: xc_spin.x SCAN|SKALA [MODEL [published|diagnostic64 [closed|open]]]'
+  if(command_argument_count()<1.or.command_argument_count()>5) then
+    write(*,'(A)') 'Usage: xc_spin.x SCAN|SKALA [MODEL [published|diagnostic64 [closed|open [CPU|CUDA]]]]'
     error stop 'Invalid XC spin test arguments'
   end if
   call get_command_argument(1,functional)
@@ -32,6 +33,10 @@ program xc_spin_collinear
   spin_case='closed'
   if(command_argument_count()>=4) call get_command_argument(4,spin_case)
   if(spin_case/='closed'.and.spin_case/='open') error stop 'Unknown spin case'
+  device='CPU'
+  if(command_argument_count()>=5) call get_command_argument(5,device)
+  if(device/='CPU'.and.device/='CUDA') error stop 'Unknown XC device'
+  if(functional=='SCAN'.and.device/='CPU') error stop 'Native SCAN does not use a Torch device'
   open_shell=spin_case=='open'
   label=trim(functional)//' CLOSED-SHELL'
   if(open_shell) label=trim(functional)//' OPEN-SHELL'
@@ -42,7 +47,7 @@ program xc_spin_collinear
   call SKALA$SETL4('CHECK',.false.)
   if(functional=='SKALA') then
     call SKALA$SETCH('MODEL',trim(model))
-    call SKALA$SETCH('DEVICE','CPU')
+    call SKALA$SETCH('DEVICE',trim(device))
   end if
   call SKALA$AVAILABLE(available)
   if(.not.available) error stop 'Requested XC backend is unavailable'
