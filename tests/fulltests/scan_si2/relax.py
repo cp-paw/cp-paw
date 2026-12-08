@@ -34,6 +34,7 @@ def main():
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, CPPAW_GPU_MODE=args.gpu_mode, CPPAW_SKALA_SCF_DETAIL="1",
+               CPPAW_SKALA_DETERMINISTIC="1", CPPAW_SKALA_TORCH_THREADS="1",
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     for key in ("CPPAW_SKALA_ORBITAL_ROTATION", "CPPAW_SKALA_ORBITAL_TANGENT"):
         env.pop(key, None)
@@ -44,7 +45,8 @@ def main():
                       for key, value in vars(args).items()},
         "environment": {key: value for key, value in env.items()
                         if key.startswith("CPPAW_") or key in
-                        ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "CUDA_VISIBLE_DEVICES")},
+                        ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "CUDA_VISIBLE_DEVICES",
+                         "CUBLAS_WORKSPACE_CONFIG")},
     }
     fd.write_json(args.output / "provenance.json", provenance)
     _, result = fd.run_leg("relax", 0., args, inputs, env, energy_only=args.electronic_only)
