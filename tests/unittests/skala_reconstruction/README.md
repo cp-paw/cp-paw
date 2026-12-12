@@ -98,10 +98,11 @@ provide a periodic partition of unity for the collection of atom grids.
 Increasing `IMAGESHELLS` reduced this error but did not remove it at the
 default shell count.
 
-The new kernel constructs a translated seed for each atom image. With
-`f = inverse(H) x`, the compact window is a product of three factors that
-are one for `abs(f[d]) <= S`, zero for `abs(f[d]) >= S+1`, and the C2
-quintic `1 - 10 z^3 + 15 z^4 - 6 z^5` in between. `S` is `IMAGESHELLS`.
+Each atom image has a translated seed. Its spherical window uses
+`z = |x| / (2 r_WS) - S`, where `r_WS = (3 |det H| / (4 pi))^(1/3)`
+and `S` is `IMAGESHELLS`. The window is one for `z <= 0`, zero for
+`z >= 1`, and the C2 quintic `1 - 10 z^3 + 15 z^4 - 6 z^5` in between.
+The default outer radius is `4 r_WS`, independent of the lattice basis.
 The ordinary triple-cubic Becke pair switch is `s_AB(x)`. Define
 
 ```text
